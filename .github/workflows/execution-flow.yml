@@ -79,6 +79,7 @@ jobs:
         run: echo "Deploying..."
   # Goal is run this job if some other job is failed.
   report:
+    needs: [lint, deploy]
     if: failure()
     runs-on: ubuntu-latest
     steps:
