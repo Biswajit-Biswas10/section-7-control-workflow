@@ -71,7 +71,8 @@ jobs:
   deploy:
     needs: build
     uses: ./.github/workflows/reusable.yml
-
+    with:
+        artifact-name: dist-files
   # Goal is run this job if some other job is failed.
   report:
     needs: [lint, deploy]
